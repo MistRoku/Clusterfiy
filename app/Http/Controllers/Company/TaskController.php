@@ -72,19 +72,27 @@ class TaskController extends Controller
 
     public function update(Request $request, Task $task)
     {
-        // SECURITY CHECK: Never trust the client.
-        // Ensure this task actually belongs to the logged-in user's company.
         if ($task->company_id !== auth()->user()->company_id) {
             abort(403, 'Unauthorized action.');
         }
 
         $validated = $request->validate([
+            'title' => 'required|string|max:255',
+            'description' => 'nullable|string',
             'status' => 'required|in:pending,in_progress,done',
+            'due_date' => 'nullable|date',
+            'assignees' => 'required|array|min:1',
+            'assignees.*' => 'exists:users,id',
         ]);
 
+        // 1. Update the main task details
         $task->update($validated);
 
-        return redirect()->back()->with('success', 'Task status updated!');
+        // 2. Sync the assignees.
+        // sync() removes anyone not in the array and adds anyone who is.
+        $task->assignees()->sync($validated['assignees']);
+
+        return redirect()->route('company.tasks.index')->with('success', 'Task updated successfully!');
     }
 
     public function show(Task $task)
@@ -100,6 +108,23 @@ class TaskController extends Controller
         return Inertia::render('Company/Tasks/Show', [
             'task' => $task,
             'currentUser' => auth()->user(), // Add this
+        ]);
+    }
+
+    public function edit(Task $task)
+    {
+        if ($task->company_id !== auth()->user()->company_id) {
+            abort(403, 'Unauthorized action.');
+        }
+
+        // THIS IS THE FIX: Force Laravel to fetch the assignees
+        $task->load('assignees');
+
+        $users = User::where('company_id', auth()->user()->company_id)->get();
+
+        return Inertia::render('Company/Tasks/Edit', [
+            'task' => $task,
+            'users' => $users,
         ]);
     }
 }

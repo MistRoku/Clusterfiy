@@ -31,6 +31,11 @@ export default function Index({ tasks }) {
                                 <span>Status: <strong>{task.status}</strong></span>
                                 <span>Due: {task.due_date || 'No date'}</span>
                                 <span>Assigned to: {task.assignees.map(u => u.first_name).join(', ')}</span>
+                                <div style={{ marginTop: '15px', display: 'flex', justifyContent: 'flex-end' }}>
+                                    <Link href={`/company/tasks/${task.id}/edit`} style={{ padding: '6px 12px', backgroundColor: '#ffc107', color: '#000', textDecoration: 'none', borderRadius: '4px', fontSize: '0.9em' }}>
+                                        Edit
+                                    </Link>
+                                </div>
                             </div>
                         </div>
                     ))}

@@ -65,6 +65,8 @@ Route::prefix('company')->name('company.')->group(function () {
         Route::get('/tasks/{task}', [TaskController::class, 'show'])->name('tasks.show');
         Route::post('/tasks/{task}/comments', [CommentController::class, 'store'])->name('comments.store');
         Route::delete('/tasks/{task}/comments/{comment}', [CommentController::class, 'destroy'])->name('comments.destroy');
+        Route::get('/tasks/{task}/edit', [TaskController::class, 'edit'])->name('tasks.edit');
+        Route::put('/tasks/{task}', [TaskController::class, 'update'])->name('tasks.update');
     });
 });
 
