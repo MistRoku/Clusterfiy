@@ -4,20 +4,38 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\Company;
+use App\Models\User;
+use App\Models\Task;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
 
 class AdminDashboardController extends Controller
 {
-     // Job 1: Show the dashboard and the list of companies
+    // Job 1: Show the dashboard and the list of companies
     public function index()
     {
-        // Get all companies from the database, newest first
+        // 1. Get the list of companies for the "Create Company" form
         $companies = Company::latest()->get();
 
-        // Send the companies to the React page
+        // 2. Aggregation Queries: Count everything in the database
+        $stats = [
+            'total_companies' => Company::count(),
+            'total_users' => User::count(),
+            'total_tasks' => Task::count(),
+        ];
+
+        // 3. Cross-Tenant Query: Get the 10 most recent tasks across ALL companies
+        // We use 'with' to eager-load the company and user data so we don't crash the database with N+1 queries
+        $tasks = Task::with(['company', 'assignees', 'creator'])
+            ->latest()
+            ->take(10)
+            ->get();
+
+        // 4. Send it all to React
         return Inertia::render('Admin/Dashboard', [
             'companies' => $companies,
+            'stats' => $stats,
+            'tasks' => $tasks,
         ]);
     }
 
