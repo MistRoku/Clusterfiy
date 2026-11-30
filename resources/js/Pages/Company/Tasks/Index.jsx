@@ -1,10 +1,13 @@
 import { Head, Link, usePage } from '@inertiajs/react';
+import Navbar from '../../../Components/Navbar';
 
-export default function Index({ tasks }) {
+export default function Index({ tasks, user }) {
     const { flash } = usePage().props;
 
     return (
-        <div style={{ padding: '20px', fontFamily: 'sans-serif' }}>
+        <div>
+            <Navbar user={user} />
+            <div style={{ padding: '20px', fontFamily: 'sans-serif' }}></div>
             <Head title="My Tasks" />
 
             <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '20px' }}>

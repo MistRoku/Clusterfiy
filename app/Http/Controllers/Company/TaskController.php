@@ -24,6 +24,7 @@ class TaskController extends Controller
 
         return Inertia::render('Company/Tasks/Index', [
             'tasks' => $tasks,
+            'user' => auth()->user(), // Add this line
         ]);
     }
 

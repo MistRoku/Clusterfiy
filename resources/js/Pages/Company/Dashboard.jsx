@@ -1,5 +1,7 @@
 import { Head, useForm } from '@inertiajs/react';
 
+import Navbar from '../../Components/Navbar';
+
 export default function Dashboard({ user, company }) {
     const { post, processing } = useForm({});
 
@@ -9,8 +11,13 @@ export default function Dashboard({ user, company }) {
     }
 
     return (
-        <div style={{ padding: '20px', fontFamily: 'sans-serif' }}>
+        <div>
+            <Navbar user={user} />
+            <div style={{ padding: '20px', fontFamily: 'sans-serif' }}></div>
+
             <Head title="Company Dashboard" />
+
+
 
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '30px' }}>
                 <h1>Welcome, {user.first_name}!</h1>

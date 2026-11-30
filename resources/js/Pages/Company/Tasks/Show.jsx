@@ -25,9 +25,14 @@ export default function Show({ task, currentUser }) {
         <div style={{ padding: '20px', fontFamily: 'sans-serif', maxWidth: '800px', margin: '0 auto' }}>
             <Head title={task.title} />
 
-            <Link href="/company/tasks" style={{ textDecoration: 'none', color: 'blue', display: 'block', marginBottom: '20px' }}>
-                ← Back to Tasks
-            </Link>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '20px' }}>
+                <Link href="/company/tasks" style={{ textDecoration: 'none', color: 'blue' }}>
+                    ← Back to Tasks
+                </Link>
+                <Link href={`/company/tasks/${task.id}/edit`} style={{ padding: '8px 16px', backgroundColor: '#ffc107', color: '#000', textDecoration: 'none', borderRadius: '5px', fontWeight: 'bold' }}>
+                    ✏️ Edit Task
+                </Link>
+            </div>
 
             {/* Task Details */}
             <div style={{ border: '1px solid #ccc', padding: '20px', borderRadius: '8px', marginBottom: '30px' }}>

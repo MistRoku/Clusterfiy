@@ -24,6 +24,10 @@ export default function Dashboard({ companies }) {
             <Head title="Master Admin Dashboard" />
             <h1>Master Admin Dashboard</h1>
 
+            <Link href="/admin/tasks" style={{ display: 'inline-block', marginBottom: '20px', padding: '10px 15px', backgroundColor: '#17a2b8', color: 'white', textDecoration: 'none', borderRadius: '5px', marginRight: '10px' }}>
+                View All Platform Tasks
+            </Link>
+
             <Link href={route('admin.users.create')} style={{ display: 'inline-block', marginBottom: '20px', padding: '10px 15px', backgroundColor: '#007bff', color: 'white', textDecoration: 'none', borderRadius: '5px' }}>
                 + Create New User
             </Link>
