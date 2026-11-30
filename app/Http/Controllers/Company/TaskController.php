@@ -86,4 +86,19 @@ class TaskController extends Controller
 
         return redirect()->back()->with('success', 'Task status updated!');
     }
+
+        public function show(Task $task)
+    {
+        // Security check: Ensure the task belongs to the user's company
+        if ($task->company_id !== auth()->user()->company_id) {
+            abort(403, 'Unauthorized action.');
+        }
+
+        // Load the task with its comments and the users who wrote them
+        $task->load(['comments.user', 'creator']);
+
+        return Inertia::render('Company/Tasks/Show', [
+            'task' => $task,
+        ]);
+    }
 }

@@ -17,7 +17,7 @@ class User extends Authenticatable
     /** @use HasFactory<UserFactory> */
     use HasFactory, Notifiable;
 
-   protected $fillable = [
+    protected $fillable = [
         'company_id',
         'first_name',
         'last_name',
@@ -42,13 +42,18 @@ class User extends Authenticatable
         ];
     }
 
-        public function company()
+    public function company()
     {
         return $this->belongsTo(Company::class);
     }
 
-     public function tasks()
+    public function tasks()
     {
         return $this->belongsToMany(Task::class);
+    }
+
+    public function comments()
+    {
+        return $this->hasMany(Comment::class);
     }
 }

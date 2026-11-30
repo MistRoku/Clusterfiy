@@ -11,6 +11,7 @@ use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\Company\CompanyLoginController;
 use App\Http\Controllers\Company\CompanyDashboardController;
 use App\Http\Controllers\Company\TaskController;
+use App\Http\Controllers\Company\CommentController;
 
 
 Route::get('/', function () {
@@ -61,6 +62,8 @@ Route::prefix('company')->name('company.')->group(function () {
         Route::get('/tasks/create', [TaskController::class, 'create'])->name('tasks.create');
         Route::post('/tasks', [TaskController::class, 'store'])->name('tasks.store');
         Route::patch('/tasks/{task}', [TaskController::class, 'update'])->name('tasks.update');
+        Route::get('/tasks/{task}', [TaskController::class, 'show'])->name('tasks.show');
+        Route::post('/tasks/{task}/comments', [CommentController::class, 'store'])->name('comments.store');
     });
 });
 

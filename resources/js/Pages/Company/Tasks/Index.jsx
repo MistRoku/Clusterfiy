@@ -22,7 +22,9 @@ export default function Index({ tasks }) {
                 <div style={{ display: 'grid', gap: '15px' }}>
                     {tasks.map((task) => (
                         <div key={task.id} style={{ border: '1px solid #ccc', padding: '15px', borderRadius: '8px' }}>
-                            <h3 style={{ margin: '0 0 10px 0' }}>{task.title}</h3>
+                            <Link href={`/company/tasks/${task.id}`} style={{ textDecoration: 'none', color: '#007bff' }}>
+                                <h3 style={{ margin: '0 0 10px 0' }}>{task.title}</h3>
+                            </Link>
                             <p style={{ margin: '0 0 10px 0', color: '#666' }}>{task.description}</p>
                             <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.9em', color: '#555' }}>
                                 <select
