@@ -1,6 +1,6 @@
-import { Head, useForm, Link, usePage } from '@inertiajs/react';
+import { Head, useForm, Link, usePage, router } from '@inertiajs/react';
 
-export default function Show({ task }) {
+export default function Show({ task, currentUser }) {
     const { flash } = usePage().props;
     const { data, setData, post, processing, errors, reset } = useForm({
         body: '',
@@ -77,6 +77,19 @@ export default function Show({ task }) {
                                         </a>
                                     )}
                                 </div>
+                            )}
+
+                            {comment.user_id === currentUser.id && (
+                                <button
+                                    onClick={() => {
+                                        if (confirm('Are you sure you want to delete this comment?')) {
+                                            router.delete(`/company/tasks/${task.id}/comments/${comment.id}`);
+                                        }
+                                    }}
+                                    style={{ marginTop: '10px', padding: '5px 10px', backgroundColor: '#dc3545', color: 'white', border: 'none', borderRadius: '4px', cursor: 'pointer', fontSize: '0.8em' }}
+                                >
+                                    Delete
+                                </button>
                             )}
                         </div>
                     ))}

@@ -38,4 +38,21 @@ class CommentController extends Controller
 
         return redirect()->back()->with('success', 'Comment added!');
     }
+
+        public function destroy(Task $task, Comment $comment)
+    {
+        // Security: Ensure the comment belongs to the task, and the task belongs to the user's company
+        if ($comment->task_id !== $task->id || $task->company_id !== auth()->user()->company_id) {
+            abort(403, 'Unauthorized action.');
+        }
+
+        // Optional: Only let the author delete their own comment
+        if ($comment->user_id !== auth()->id()) {
+            abort(403, 'You can only delete your own comments.');
+        }
+
+        $comment->delete();
+
+        return redirect()->back()->with('success', 'Comment deleted.');
+    }
 }

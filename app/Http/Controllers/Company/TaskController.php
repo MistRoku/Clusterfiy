@@ -20,7 +20,7 @@ class TaskController extends Controller
         $tasks = Task::where('company_id', $user->company_id)
             ->with('assignees')
             ->latest()
-            ->get();
+            ->paginate(10); //Only loads 10 tasks per page
 
         return Inertia::render('Company/Tasks/Index', [
             'tasks' => $tasks,
@@ -87,7 +87,7 @@ class TaskController extends Controller
         return redirect()->back()->with('success', 'Task status updated!');
     }
 
-        public function show(Task $task)
+    public function show(Task $task)
     {
         // Security check: Ensure the task belongs to the user's company
         if ($task->company_id !== auth()->user()->company_id) {
@@ -99,6 +99,7 @@ class TaskController extends Controller
 
         return Inertia::render('Company/Tasks/Show', [
             'task' => $task,
+            'currentUser' => auth()->user(), // Add this
         ]);
     }
 }
