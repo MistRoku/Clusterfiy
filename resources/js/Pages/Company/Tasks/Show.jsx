@@ -29,6 +29,30 @@ export default function Show({ task, currentUser }) {
                 <Link href="/company/tasks" style={{ textDecoration: 'none', color: 'blue' }}>
                     ← Back to Tasks
                 </Link>
+                <div style={{ display: 'flex', alignItems: 'center', marginBottom: '20px' }}>
+                    <Link href="/company/tasks" style={{ textDecoration: 'none', color: 'blue' }}>
+                        ← Back to Tasks
+                    </Link>
+                    <button
+                        onClick={() => {
+                            if (confirm('Are you sure you want to delete this task? This cannot be undone.')) {
+                                router.delete(`/company/tasks/${task.id}`);
+                            }
+                        }}
+                        style={{
+                            padding: '8px 16px',
+                            backgroundColor: '#dc3545',
+                            color: 'white',
+                            border: 'none',
+                            borderRadius: '5px',
+                            cursor: 'pointer',
+                            marginLeft: '20px',
+                            fontWeight: 'bold'
+                        }}
+                    >
+                        Delete Task
+                    </button>
+                </div>
                 <Link href={`/company/tasks/${task.id}/edit`} style={{ padding: '8px 16px', backgroundColor: '#ffc107', color: '#000', textDecoration: 'none', borderRadius: '5px', fontWeight: 'bold' }}>
                     ✏️ Edit Task
                 </Link>

@@ -8,6 +8,7 @@ use App\Models\Task;
 use App\Models\User;
 use Illuminate\Support\Facades\Auth;
 use Inertia\Inertia;
+use Illuminate\Notifications\DatabaseNotification;
 
 class TaskController extends Controller
 {
@@ -68,6 +69,12 @@ class TaskController extends Controller
         // 2. Attach the assigned users to the task (this populates the task_user table)
         $task->assignees()->attach($validated['assignees']);
 
+        // Notify each assigned user
+        $assignedUsers = User::whereIn('id', $validated['assignees'])->get();
+        foreach ($assignedUsers as $user) {
+            $user->notify(new \App\Notifications\TaskAssigned($task));
+        }
+
         return redirect()->route('company.tasks.index')->with('success', 'Task created successfully!');
     }
 
@@ -127,5 +134,20 @@ class TaskController extends Controller
             'task' => $task,
             'users' => $users,
         ]);
+    }
+
+        public function destroy(Task $task)
+    {
+        if ($task->company_id !== auth()->user()->company_id) {
+            abort(403, 'Unauthorized action.');
+        }
+
+        // Clean up any notifications that point to this task.
+        // The 'data->task_id' arrow syntax lets Laravel read inside the JSON blob.
+        DatabaseNotification::where('data->task_id', $task->id)->delete();
+
+        $task->delete();
+
+        return redirect()->route('company.tasks.index')->with('success', 'Task deleted successfully!');
     }
 }
